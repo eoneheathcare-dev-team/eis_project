@@ -11,11 +11,12 @@ spring:
       name: admin
       password: 0000
 
-jwt:
+jwt
   access-secret: /IQzF21q+GV9r3V76gx+Q2kjIruQH8n1sg0wbjtW2xM=
   refresh-secret: /IQzF21q+GV9r3V76gx+Q2kjIruQH8n1sg0wbjtW2xM=
   access-expiration: 7200000      # 2 hours: 2hours * 60min * 60sec * 1000 millisecond
   refresh-expiration: 31536000000 # 1 year: 365days * 24hours * 60min * 60sec * 1000 millisecond
+  #refresh-expiration: 31536000000 # 1 year: 365days * 24hours * 60min * 60sec * 1000 millisecond
 
 server:
   port: 8080
