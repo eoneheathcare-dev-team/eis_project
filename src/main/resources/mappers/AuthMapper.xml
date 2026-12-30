@@ -13,7 +13,10 @@
     <insert id="saveRefreshToken">
         MERGE INTO MOBILE_PUSH_LOGIN_TOKEN AS target
         USING (SELECT #{emplNo} AS EMPL_NO) AS source
-        ON (target.EMPL_NO = source.EMPL_NO)
+            ON (
+                target.EMPL_NO = source.EMPL_NO
+                    AND target.APP_NAME = #{appName}
+                )
 
         WHEN MATCHED THEN
         UPDATE SET
@@ -21,14 +24,15 @@
         END_DATE = #{refreshExpiration}
 
         WHEN NOT MATCHED THEN
-        INSERT (EMPL_NO, LOGIN_TOKEN, END_DATE)
-        VALUES (#{emplNo}, #{refreshToken}, #{refreshExpiration});
+            INSERT (EMPL_NO, LOGIN_TOKEN, END_DATE, APP_NAME)
+                VALUES (#{emplNo}, #{refreshToken}, #{refreshExpiration}, #{appName});
     </insert>
 
     <select id="getEmplNoByRefreshToken" resultType="tokenInfoDTO">
         SELECT EMPL_NO, END_DATE
         FROM MOBILE_PUSH_LOGIN_TOKEN
         WHERE LOGIN_TOKEN = #{refreshToken}
+          AND APP_NAME    = #{appName}
     </select>
 
     <insert id="updateRefreshToken">
@@ -36,12 +40,13 @@
         SET
         LOGIN_TOKEN = #{refreshToken},
         END_DATE = #{refreshExpiration}
-        WHERE
-        EMPL_NO = #{emplNo}
+        WHERE EMPL_NO = #{emplNo}
+          AND APP_NAME  = #{appName}
     </insert>
 
     <delete id="deleteRefreshToken">
         DELETE FROM MOBILE_PUSH_LOGIN_TOKEN
         WHERE EMPL_NO = #{emplNo}
+          AND APP_NAME  = #{appName}
     </delete>
 </mapper>

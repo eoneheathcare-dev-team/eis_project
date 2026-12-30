@@ -1,15 +1,27 @@
+spring:
+  application:
+    name: eis_project
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: jdbc:sqlserver://210.107.85.120:1300;databaseName=MEDIPLUS_DEV;encrypt=false;sendStringParametersAsUnicode=false;packetSize=4096;
+    username: mccsi
+    password: mccsi_3574
+  security:
+    user:
+      name: admin
+      password: 0000
+
+jwt:
+  access-secret: /IQzF21q+GV9r3V76gx+Q2kjIruQH8n1sg0wbjtW2xM=
+  refresh-secret: /IQzF21q+GV9r3V76gx+Q2kjIruQH8n1sg0wbjtW2xM=
+  access-expiration: 7200000      # 2 hours: 2hours * 60min * 60sec * 1000 millisecond
+  refresh-expiration: 31536000000 # 1 year: 365days * 24hours * 60min * 60sec * 1000 millisecond
+
 server:
   port: 8080
   address: 0.0.0.0
   servlet:
     context-path: /eis
-
-spring:
-  datasource:
-    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    url: jdbc:sqlserver://192.168.100.210:1433;databaseName=MEDIPLUS_DEV;encrypt=false;sendStringParametersAsUnicode=false;packetSize=4096;
-    username: mccsi
-    password: mccsi_3574
 
 mybatis:
   type-aliases-package: com.eis_project
@@ -18,3 +30,15 @@ mybatis:
     # 카멜 케이스 자동 변환 (DB의 user_id를 Java의 userId로)
     map-underscore-to-camel-case: true
     default-statement-timeout: 180 # 10초 동안 DB 응답 없으면 강제 에러 발생!
+
+springdoc:
+  packages-to-scan: com.eis_project
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    display-request-duration: true
+    operations-sorter: method
+    #tags-sorter: alpha
+
+monitoring:
+  health-token: d15b9647b17408e77f1faf666830b7ca86dd89d8aa8e5c9b57a0effaac08a5d4
