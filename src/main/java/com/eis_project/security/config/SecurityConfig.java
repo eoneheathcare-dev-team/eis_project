@@ -50,6 +50,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/auth/logout").authenticated()     // logout은 권한 있어야 실행가능
                         .requestMatchers(SecurityConstants.AUTH_WHITELIST).permitAll()      // 권한 관련은 패스
                         .requestMatchers(SecurityConstants.SWAGGER_WHITELIST).permitAll()   // swagger 관련은 패스
+                        .requestMatchers(SecurityConstants.HEALTH_WHITELIST).permitAll()    // healthCheck 관련 패스
                         .anyRequest().authenticated())                                      // 위에서 지정한 api 외 나머지는 전부 권한 필요
                 .addFilterBefore(new JwtAuthenticationFilter(jwtProvider),                  // JwtAuthenticationFilter 를 UsernamePasswordAuthenticationFilter 앞에 추가
                         UsernamePasswordAuthenticationFilter.class)                         // 세션/폼 로그인 기반이 아니라 jwt 토큰 기반 인증이기 때문에 jwt를 앞에

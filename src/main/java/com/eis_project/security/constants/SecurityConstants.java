@@ -33,4 +33,9 @@ public class SecurityConstants {
             "/swagger-resources/**",
             "/webjars/**"
     };
+
+    // Health Check 관련
+    public static final String[] HEALTH_WHITELIST = {
+            "/api/v1/health"
+    };
 }

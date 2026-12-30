@@ -30,25 +30,28 @@ public class AuthService {
     @Value("${jwt.refresh-expiration}")
     private long refreshExpireMs;
 
+    @Value("${spring.application.name}")
+    private String appName;
+
     public LoginResponse getEmployeeInfo(LoginRequest loginRequest) {
         return authMapper.getEmployeeInfo(loginRequest);
     }
 
     public void saveRefreshToken(Integer emplNo, String refreshToken) {
         Date refreshExpiration = new Date(System.currentTimeMillis() + refreshExpireMs);
-        authMapper.saveRefreshToken(emplNo, refreshToken, refreshExpiration);
+        authMapper.saveRefreshToken(emplNo, refreshToken, refreshExpiration, appName);
     }
 
     public TokenInfoDTO getEmplNoByRefreshToken(String refreshToken) {
-        return authMapper.getEmplNoByRefreshToken(refreshToken);
+        return authMapper.getEmplNoByRefreshToken(refreshToken, appName);
     }
 
     public void updateRefreshToken(Integer emplNo, String refreshToken) {
         Date refreshExpiration = new Date(System.currentTimeMillis() + refreshExpireMs);
-        authMapper.updateRefreshToken(emplNo, refreshToken, refreshExpiration);
+        authMapper.updateRefreshToken(emplNo, refreshToken, refreshExpiration, appName);
     }
 
     public void deleteRefreshToken(Integer emplNo) {
-        authMapper.deleteRefreshToken(emplNo);
+        authMapper.deleteRefreshToken(emplNo, appName);
     }
 }

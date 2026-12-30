@@ -2,6 +2,7 @@ package com.eis_project.security.jwt;
 
 import com.eis_project.common.CommonResult;
 import com.eis_project.exception.CustomJwtException;
+import com.eis_project.security.constants.SecurityConstants;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -11,9 +12,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Arrays;
 
 /**
  * packageName   : com.eis_project.security.jwt
@@ -30,15 +33,19 @@ import java.io.IOException;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {     // OncePerRequestFilter -> 요청마다 한번만 실행
     private final JwtProvider jwtProvider;
     private final ObjectMapper objectMapper = new ObjectMapper(); // 표준 패키지 사용
+    private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request){
-        String path = request.getServletPath();         // 요청이 어떤 서블릿 경로로 들어왔는지 반환
+        String path = request.getServletPath();
+        if (path == null || path.isEmpty()) {
+            path = request.getRequestURI();
+        }
 
-        return path.startsWith("/swagger-ui") ||        // 해당 문자열로 시작되면 true -> true 일 경우 filter 실행 되지 않고 건너뛰어짐
-                path.startsWith("/v3/api-docs") ||
-                path.startsWith("/api-docs") ||
-                path.startsWith("/favicon.ico");
+        // 스웨거 및 공통 리소스는 필터를 타지 않도록 설정
+        return path.startsWith("/favicon.ico") ||
+                matchesAny(path, SecurityConstants.AUTH_WHITELIST) ||
+                matchesAny(path, SecurityConstants.HEALTH_WHITELIST);
     }
 
     @Override
@@ -72,5 +79,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {     // OnceP
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(objectMapper.writeValueAsString(responseResult));    // response 객체를 objectMapper로 JSON 변환하여 응답 본문에 작성
+    }
+
+    private boolean matchesAny(String path, String[] patterns) {
+        return Arrays.stream(patterns)
+                .anyMatch(pattern -> pathMatcher.match(pattern, path));
     }
 }

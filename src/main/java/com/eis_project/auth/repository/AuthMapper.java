@@ -23,16 +23,20 @@ public interface AuthMapper {
     void saveRefreshToken(
             @Param("emplNo") Integer emplNo,
             @Param("refreshToken")String refreshToken,
-            @Param("refreshExpiration") Date refreshExpiration
+            @Param("refreshExpiration")Date refreshExpiration,
+            @Param("appName")String appName
     );
 
-    TokenInfoDTO getEmplNoByRefreshToken(@Param("refreshToken") String refreshToken);
+    TokenInfoDTO getEmplNoByRefreshToken(@Param("refreshToken") String refreshToken,
+                                         @Param("appName")String appName);
 
     void updateRefreshToken(
             @Param("emplNo") Integer emplNo,
-            @Param("refreshToken") String refreshToken,
-            @Param("refreshExpiration") Date refreshExpiration
+            @Param("refreshToken")String refreshToken,
+            @Param("refreshExpiration")Date refreshExpiration,
+            @Param("appName")String appName
     );
 
-    void deleteRefreshToken(@Param("emplNo") Integer emplNo);
+    void deleteRefreshToken(@Param("emplNo") Integer emplNo,
+                            @Param("appName")String appName);
 }

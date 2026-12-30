@@ -3,7 +3,7 @@ spring:
     name: eis_project
   datasource:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    url: jdbc:sqlserver://210.107.85.120:1433;databaseName=MEDIPLUS_DEV;encrypt=false;sendStringParametersAsUnicode=false;packetSize=4096;
+    url: jdbc:sqlserver://210.107.85.120:1300;databaseName=MEDIPLUS_DEV;encrypt=false;sendStringParametersAsUnicode=false;packetSize=4096;
     username: mccsi
     password: mccsi_3574
   security:
@@ -12,12 +12,15 @@ spring:
       password: 0000
 
 jwt:
-  access-secret: secretkeysecretkeysecretkeysecretkeysecretkeysecretkey
-  refresh-secret: secretkeysecretkeysecretkeysecretkeysecretkeysecretkeysecretkey
-  access-expiration: 720000000      # 2 hours: 2hours * 60min * 60sec * 1000 millisecond
-  #access-expiration: 600000      # 2 hours: 2hours * 60min * 60sec * 1000 millisecond
+  access-secret: /IQzF21q+GV9r3V76gx+Q2kjIruQH8n1sg0wbjtW2xM=
+  refresh-secret: /IQzF21q+GV9r3V76gx+Q2kjIruQH8n1sg0wbjtW2xM=
+  access-expiration: 7200000      # 2 hours: 2hours * 60min * 60sec * 1000 millisecond
   refresh-expiration: 31536000000 # 1 year: 365days * 24hours * 60min * 60sec * 1000 millisecond
   #refresh-expiration: 31536000000 # 1 year: 365days * 24hours * 60min * 60sec * 1000 millisecond
+
+server:
+  port: 8080
+  address: 0.0.0.0
 
 mybatis:
   type-aliases-package: com.eis_project
@@ -27,15 +30,14 @@ mybatis:
     map-underscore-to-camel-case: true
     default-statement-timeout: 10 # 10초 동안 DB 응답 없으면 강제 에러 발생!
 
-
 springdoc:
-  default-consume-media-type: application/json
-  default-produce-media-type: application/json
   packages-to-scan: com.eis_project
   swagger-ui:
-    path: /swagger-ui.html            # 접속 경로 커스텀
+    path: /swagger-ui.html
     disable-swagger-default-url: true
-    display-request-duration: true    # 요청 소요 시간 표시
+    display-request-duration: true
     operations-sorter: method
-  api-docs:
-    path: /api-docs                   # JSON 생성 경로 커스텀
+    #tags-sorter: alpha
+
+monitoring:
+  health-token: d15b9647b17408e77f1faf666830b7ca86dd89d8aa8e5c9b57a0effaac08a5d4
